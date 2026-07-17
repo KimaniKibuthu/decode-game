@@ -1,4 +1,4 @@
-<style>
+<!-- <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#060a12;font-family:system-ui,-apple-system,sans-serif}
 #wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
@@ -499,4 +499,539 @@ function loop(){
 }
 
 showScr("scr-t");
-</script>
+</script> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data & AI Careers Seminar — Rundown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1a16;
+    --bg-alt:#0a1512;
+    --panel:#14251f;
+    --panel-hover:#182b24;
+    --line:rgba(244,247,243,0.09);
+    --line-strong:rgba(244,247,243,0.16);
+    --text:#f4f7f3;
+    --muted:#8fa69c;
+    --muted-dim:#5f7a70;
+
+    --c-welcome:#1fbf6b;
+    --c-panel:#4c9fe8;
+    --c-energizer:#f2b134;
+    --c-demo:#4fd1c5;
+    --c-break:#6b7c76;
+    --c-clinic:#b98cdb;
+    --c-networking:#f0837a;
+    --c-wrapup:#33c17a;
+    --c-gap: #3a4b45;
+
+    --radius:10px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(31,191,107,0.08), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(76,159,232,0.06), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:56px 20px 80px;
+  }
+
+  .page{
+    max-width:920px;
+    margin:0 auto;
+  }
+
+  /* ---------- HEADER ---------- */
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--c-welcome);
+    margin-bottom:18px;
+  }
+  .dot-live{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--c-welcome);
+    box-shadow:0 0 0 0 rgba(31,191,107,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(31,191,107,0.55);}
+    70%{box-shadow:0 0 0 8px rgba(31,191,107,0);}
+    100%{box-shadow:0 0 0 0 rgba(31,191,107,0);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .dot-live{animation:none;}
+  }
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(30px, 5vw, 44px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin:0 0 12px;
+  }
+  .subtitle{
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.6;
+    max-width:56ch;
+    margin:0 0 28px;
+  }
+
+  .stat-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:36px;
+  }
+  .stat-chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:7px 14px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .stat-chip b{color:var(--text);font-weight:600;}
+
+  /* ---------- HERO TIMELINE BAR ---------- */
+  .hero-bar-wrap{
+    margin-bottom:12px;
+  }
+  .hero-bar{
+    display:flex;
+    width:100%;
+    height:34px;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid var(--line-strong);
+  }
+  .hero-seg{
+    height:100%;
+    position:relative;
+  }
+  .hero-seg.gap{
+    background:repeating-linear-gradient(
+      135deg,
+      var(--c-gap),
+      var(--c-gap) 5px,
+      transparent 5px,
+      transparent 10px
+    );
+    background-color:var(--bg-alt);
+  }
+  .hero-ticks{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--muted-dim);
+    padding:8px 2px 0;
+    margin-bottom:34px;
+    border-top:0;
+  }
+
+  /* ---------- LEGEND ---------- */
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 20px;
+    margin-bottom:44px;
+    padding-bottom:32px;
+    border-bottom:1px solid var(--line);
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .legend-swatch{
+    width:9px;height:9px;border-radius:2px;flex:none;
+  }
+
+  /* ---------- RUNDOWN ---------- */
+  .rundown{
+    position:relative;
+  }
+  .row{
+    display:grid;
+    grid-template-columns:108px 20px 1fr;
+    gap:0 18px;
+    position:relative;
+  }
+  .row + .row{margin-top:2px;}
+
+  .time-col{
+    padding:20px 0;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .time-range{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--text);
+    white-space:nowrap;
+  }
+  .duration-label{
+    display:block;
+    margin-top:4px;
+    font-size:11.5px;
+    color:var(--muted-dim);
+  }
+
+  .spine{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .spine::before{
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    width:1px;
+    background:var(--line);
+  }
+  .spine-dot{
+    width:11px;height:11px;
+    border-radius:50%;
+    margin-top:24px;
+    border:2px solid var(--bg);
+    position:relative;
+    z-index:1;
+    flex:none;
+  }
+  .row:first-child .spine::before{top:24px;}
+  .row:last-child .spine::before{bottom:calc(100% - 35px);}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 18px 18px;
+    margin:8px 0;
+    transition:background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover{
+    background:var(--panel-hover);
+    border-color:var(--line-strong);
+    transform:translateY(-1px);
+  }
+  .card-top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .cat-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .seg-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    line-height:1.3;
+    margin:2px 0 8px;
+  }
+  .card-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .owner{
+    font-size:13px;
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .owner svg{flex:none;opacity:0.7;}
+
+  .mini-bar-track{
+    flex:1;
+    min-width:80px;
+    max-width:160px;
+    height:4px;
+    background:rgba(255,255,255,0.06);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .mini-bar-fill{
+    height:100%;
+    border-radius:2px;
+  }
+
+  /* gap row */
+  .gap-row .card{
+    background:transparent;
+    border:1px dashed var(--line-strong);
+    box-shadow:none;
+  }
+  .gap-row .card:hover{transform:none;background:transparent;}
+  .gap-row .seg-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--muted-dim);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin:2px 0 0;
+  }
+  .gap-row .cat-label{display:none;}
+  .gap-row .card{padding:11px 18px;}
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    margin-top:52px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted-dim);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:600px){
+    body{padding:40px 14px 60px;}
+    .row{grid-template-columns:20px 1fr;}
+    .time-col{
+      grid-column:1 / -1;
+      order:1;
+      padding:14px 0 0;
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+    }
+    .duration-label{margin-top:0;}
+    .spine{order:2; grid-column:1;}
+    .card{order:3; grid-column:2;}
+    .row{grid-template-columns:20px 1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="eyebrow"><span class="dot-live"></span> Session Rundown</div>
+  <h1>Data &amp; AI Careers Seminar</h1>
+  <p class="subtitle">An afternoon with Safaricom's Data Science &amp; Analytics team — real career paths, hands-on projects, and direct time with the people doing the work.</p>
+
+  <div class="stat-row">
+    <div class="stat-chip"><b>2:00 – 5:00 PM</b> on the clock</div>
+    <div class="stat-chip"><b>8</b> segments</div>
+    <div class="stat-chip"><b>3 hrs</b> total runtime</div>
+  </div>
+
+  <div class="hero-bar-wrap">
+    <div class="hero-bar">
+      <div class="hero-seg" style="width:5.56%; background:var(--c-welcome);"></div>
+      <div class="hero-seg" style="width:22.22%; background:var(--c-panel);"></div>
+      <div class="hero-seg" style="width:5.56%; background:var(--c-energizer);"></div>
+      <div class="hero-seg" style="width:13.89%; background:var(--c-demo);"></div>
+      <div class="hero-seg gap" style="width:11.11%;"></div>
+      <div class="hero-seg" style="width:5.56%; background:var(--c-break);"></div>
+      <div class="hero-seg" style="width:13.89%; background:var(--c-clinic);"></div>
+      <div class="hero-seg" style="width:16.66%; background:var(--c-networking);"></div>
+      <div class="hero-seg" style="width:5.56%; background:var(--c-wrapup);"></div>
+    </div>
+    <div class="hero-ticks">
+      <span>2:00 PM</span><span>3:00 PM</span><span>4:00 PM</span><span>5:00 PM</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--c-welcome);"></span>Welcome</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--c-panel);"></span>Panel</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--c-energizer);"></span>Energizer</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--c-demo);"></span>Projects</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--c-break);"></span>Break</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--c-clinic);"></span>Session</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--c-networking);"></span>Networking</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--c-wrapup);"></span>Wrap-up</div>
+  </div>
+
+  <div class="rundown">
+
+    <div class="row">
+      <div class="time-col"><span class="time-range">2:00 – 2:10</span><span class="duration-label">10 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-welcome);"></div></div>
+      <div class="card">
+        <div class="card-top"><span class="cat-label" style="color:var(--c-welcome);">Welcome</span></div>
+        <div class="seg-title">Welcome + Safaricom Background &amp; Mission</div>
+        <div class="card-bottom">
+          <span class="owner">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            Kimani
+          </span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:25%; background:var(--c-welcome);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="time-col"><span class="time-range">2:10 – 2:50</span><span class="duration-label">40 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-panel);"></div></div>
+      <div class="card">
+        <div class="card-top"><span class="cat-label" style="color:var(--c-panel);">Panel</span></div>
+        <div class="seg-title">Data Careers &amp; Day-in-the-Life Panel <span style="color:var(--muted-dim); font-weight:500; font-size:14px;">— Analyst, Data Scientist, Data Engineer, AI/ML Engineer</span></div>
+        <div class="card-bottom">
+          <span class="owner">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            Moderator – Rhoda + 4–5 panelists
+          </span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:100%; background:var(--c-panel);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="time-col"><span class="time-range">2:50 – 3:00</span><span class="duration-label">10 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-energizer);"></div></div>
+      <div class="card">
+        <div class="card-top"><span class="cat-label" style="color:var(--c-energizer);">Energizer</span></div>
+        <div class="seg-title">Quick Energizer Game <span style="color:var(--muted-dim); font-weight:500; font-size:14px;">— transition / movement</span></div>
+        <div class="card-bottom">
+          <span class="owner">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            Kimani
+          </span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:25%; background:var(--c-energizer);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="time-col"><span class="time-range">3:00 – 3:25</span><span class="duration-label">25 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-demo);"></div></div>
+      <div class="card">
+        <div class="card-top"><span class="cat-label" style="color:var(--c-demo);">Projects</span></div>
+        <div class="seg-title">Data &amp; AI Projects</div>
+        <div class="card-bottom">
+          <span class="owner">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            Aggrey / Bernard
+          </span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:62%; background:var(--c-demo);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row gap-row">
+      <div class="time-col"><span class="time-range" style="color:var(--muted-dim);">3:25 – 3:45</span><span class="duration-label">20 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-gap); border-color:var(--bg);"></div></div>
+      <div class="card">
+        <div class="seg-title">Unscheduled gap — not filled in the source agenda</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="time-col"><span class="time-range">3:45 – 3:55</span><span class="duration-label">10 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-break);"></div></div>
+      <div class="card">
+        <div class="card-top"><span class="cat-label" style="color:var(--c-break);">Break</span></div>
+        <div class="seg-title">Break / Refreshments</div>
+        <div class="card-bottom">
+          <span class="owner">—</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:25%; background:var(--c-break);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="time-col"><span class="time-range">3:55 – 4:20</span><span class="duration-label">25 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-clinic);"></div></div>
+      <div class="card">
+        <div class="card-top"><span class="cat-label" style="color:var(--c-clinic);">Session</span></div>
+        <div class="seg-title">CV &amp; LinkedIn Session</div>
+        <div class="card-bottom">
+          <span class="owner">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            Kimani
+          </span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:62%; background:var(--c-clinic);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="time-col"><span class="time-range">4:20 – 4:50</span><span class="duration-label">30 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-networking);"></div></div>
+      <div class="card">
+        <div class="card-top"><span class="cat-label" style="color:var(--c-networking);">Networking</span></div>
+        <div class="seg-title">Mentorship Speed Networking <span style="color:var(--muted-dim); font-weight:500; font-size:14px;">— rotating stations</span></div>
+        <div class="card-bottom">
+          <span class="owner">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            All professionals
+          </span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:75%; background:var(--c-networking);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="time-col"><span class="time-range">4:50 – 5:00</span><span class="duration-label">10 min</span></div>
+      <div class="spine"><div class="spine-dot" style="background:var(--c-wrapup);"></div></div>
+      <div class="card">
+        <div class="card-top"><span class="cat-label" style="color:var(--c-wrapup);">Wrap-up</span></div>
+        <div class="seg-title">Wrap-up + Photo</div>
+        <div class="card-bottom">
+          <span class="owner">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            Kimani
+          </span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:25%; background:var(--c-wrapup);"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span>Safaricom PLC — Data Science &amp; Analytics</span>
+    <span>End of rundown</span>
+  </div>
+
+</div>
+</body>
+</html>
